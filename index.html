@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Web site created using create-react-app"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05")
+            no-repeat center center/cover;
+        background-size: cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 600px;
+        text-align: center;
+      }
+
+      .search-box {
+        margin-bottom: 30px;
+      }
+
+      input {
+        padding: 12px;
+        border-radius: 5px;
+        border: none;
+        width: 60%;
+      }
+
+      button {
+        padding: 12px 20px;
+        border-radius: 5px;
+        border: none;
+        background: #fff;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .clock-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: left;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .greeting {
+        letter-spacing: 3px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      .time {
+        font-size: 6rem;
+        font-weight: 700;
+        margin: 10px 0;
+      }
+
+      .details {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 20px;
+      }
+
+      .detail-item span {
+        font-size: 0.7rem;
+        opacity: 0.6;
+        display: block;
+        margin-bottom: 5px;
+      }
+      #dayOfYear {
+        font-size: 1.5rem;
+        font-weight: 300;
+      }
+    </style>
+    <title>Clock App</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Type the name of the city..."
+        />
+        <button id="searchBtn">Click</button>
+      </div>
+
+      <div class="clock-card" id="clockCard">
+        <p class="greeting" id="greeting">GOOD MORNING, IT'S CURRENTLY</p>
+        <h1 class="time" id="time">00:00</h1>
+        <p class="location" id="location">IN LONDON, UK</p>
+
+        <div class="details" id="details">
+          <div class="detail-item">
+            <span>DAY OF THE YEAR</span>
+            <h2 id="dayOfYear">-</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const input = document.querySelector("input");
+    const btn = document.querySelector("button");
+    const time = document.querySelector(".time");
+    const locationn = document.querySelector(".location");
+    const dayy = document.getElementById("dayOfYear");
+    const bg = document.querySelector("body");
+    const greeting = document.querySelector(".greeting");
+
+    async function City() {
+      const URL = `https://www.timeapi.io/api/Time/current/zone?timeZone=Europe/${input.value}`;
+
+      const promise = await fetch(URL);
+      const data = await promise.json();
+      const dateTime = data.dateTime.slice(11, 16);
+      time.textContent = dateTime;
+      locationn.textContent = data.timeZone.split("/").join(", ");
+      dayy.textContent = data.date.split("/").join(".");
+      const hour = data.dateTime.slice(11, 13);
+
+      if (hour >= 18 && hour <= 23) {
+        bg.style.background = `url("night.jpg") no-repeat center center/cover
+`;
+        greeting.textContent = "GOOD EVENING, IT'S CURRENTLY";
+      }
+
+      console.log(dateTime);
+      console.log(data);
+    }
+    btn.addEventListener("click", City);
+  </script>
+</html>
